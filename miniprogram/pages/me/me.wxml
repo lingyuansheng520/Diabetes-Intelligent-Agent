@@ -1,0 +1,17 @@
+<view class="page">
+  <view class="profile-card">
+    <view class="avatar">我</view>
+    <view class="profile-main">
+      <view class="profile-name">未登录用户</view>
+      <view class="profile-desc">登录后同步健康档案和记录</view>
+    </view>
+  </view>
+
+  <button class="primary-btn" bindtap="goLogin">登录 / 绑定账号</button>
+
+  <view class="menu-list">
+    <view class="menu-item">健康档案</view>
+    <view class="menu-item">目标范围设置</view>
+    <view class="menu-item">消息提醒</view>
+  </view>
+</view>

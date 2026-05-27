@@ -1,0 +1,7 @@
+<view class="page">
+  <view class="login-card">
+    <view class="title">欢迎使用糖尿病健康助手</view>
+    <view class="desc">登录后可保存血糖记录、饮食识别结果和个性化健康档案。</view>
+    <button class="primary-btn" loading="{{loading}}" bindtap="handleLogin">微信一键登录</button>
+  </view>
+</view>

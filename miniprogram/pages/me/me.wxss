@@ -1,0 +1,68 @@
+.page {
+  min-height: 100vh;
+  padding: 32rpx;
+  background: #f5f7fb;
+  box-sizing: border-box;
+}
+
+.profile-card {
+  display: flex;
+  align-items: center;
+  padding: 32rpx;
+  border-radius: 28rpx;
+  background: #ffffff;
+  box-shadow: 0 10rpx 30rpx rgba(42, 97, 134, 0.08);
+}
+
+.avatar {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 56rpx;
+  background: #9fd7ff;
+  color: #174866;
+  font-size: 42rpx;
+  font-weight: 700;
+  line-height: 112rpx;
+  text-align: center;
+}
+
+.profile-main {
+  margin-left: 24rpx;
+}
+
+.profile-name {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #1d2b36;
+}
+
+.profile-desc {
+  margin-top: 8rpx;
+  font-size: 26rpx;
+  color: #7a8a99;
+}
+
+.primary-btn {
+  margin: 32rpx 0;
+  border-radius: 999rpx;
+  background: #2b8fd8;
+  color: #ffffff;
+  font-size: 30rpx;
+}
+
+.menu-list {
+  overflow: hidden;
+  border-radius: 24rpx;
+  background: #ffffff;
+}
+
+.menu-item {
+  padding: 32rpx;
+  border-bottom: 1rpx solid #edf2f6;
+  font-size: 30rpx;
+  color: #1d2b36;
+}
+
+.menu-item:last-child {
+  border-bottom: 0;
+}

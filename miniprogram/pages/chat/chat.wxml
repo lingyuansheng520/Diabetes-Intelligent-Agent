@@ -1,0 +1,55 @@
+<view class="page">
+  <view class="header">
+    <view class="title">糖尿病健康助手</view>
+    <view class="subtitle">记录血糖 · 分析饮食 · 图片识别</view>
+  </view>
+
+  <scroll-view
+    class="message-list"
+    scroll-y="true"
+    scroll-with-animation="true"
+    scroll-into-view="{{scrollToView}}"
+  >
+    <block wx:for="{{messages}}" wx:key="id">
+      <view id="msg-{{item.id}}" class="message-row {{item.role === 'user' ? 'row-user' : 'row-agent'}}">
+        <view class="bubble {{item.role === 'user' ? 'bubble-user' : 'bubble-agent'}}">
+          <image
+            wx:if="{{item.type === 'image'}}"
+            class="bubble-image"
+            src="{{item.imageUrl}}"
+            mode="widthFix"
+          />
+          <text wx:if="{{item.content}}">{{item.content}}</text>
+        </view>
+      </view>
+    </block>
+  </scroll-view>
+
+  <view class="input-bar">
+    <button class="image-button" bindtap="chooseImage" disabled="{{sending}}">
+      <text class="image-icon">＋</text>
+    </button>
+    <input
+      class="input"
+      value="{{inputValue}}"
+      placeholder="请输入消息..."
+      confirm-type="send"
+      bindinput="onInput"
+      bindconfirm="sendMsg"
+    />
+    <button class="send-button" bindtap="sendMsg" loading="{{sending}}">发送</button>
+  </view>
+
+  <view wx:if="{{confirmVisible}}" class="modal-mask">
+    <view class="confirm-card">
+      <view class="confirm-title">确认保存记录</view>
+      <view class="confirm-content">
+        <text>{{confirmText}}</text>
+      </view>
+      <view class="confirm-actions">
+        <button class="modal-button secondary" bindtap="onModifyRecord">修改</button>
+        <button class="modal-button primary" bindtap="onApproveRecord">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

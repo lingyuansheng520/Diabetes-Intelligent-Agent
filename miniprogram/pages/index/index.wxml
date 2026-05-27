@@ -1,0 +1,85 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-copy">
+      <view class="hero-title">{{greeting}}</view>
+      <view class="hero-subtitle">{{greetingDesc}}</view>
+    </view>
+    <view class="hero-badge">AI</view>
+  </view>
+
+  <view class="dashboard">
+    <view class="dashboard-header">
+      <view>
+        <view class="section-title compact">Glucose Status</view>
+        <view class="section-desc">最近记录概览</view>
+      </view>
+      <view class="status-pill">Normal</view>
+    </view>
+    <view class="stat-grid">
+      <view class="stat-card" wx:for="{{glucoseStats}}" wx:key="label">
+        <view class="stat-label">{{item.label}}</view>
+        <view class="stat-value">{{item.value}}</view>
+        <view class="stat-unit">{{item.unit}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="ai-widget">
+    <view class="widget-head">
+      <view class="widget-icon">糖</view>
+      <view>
+        <view class="widget-title">糖宝AI</view>
+        <view class="widget-desc">快速提问，获取饮食和血糖建议</view>
+      </view>
+    </view>
+    <view class="quick-chat">
+      <input
+        class="quick-input"
+        value="{{quickQuestion}}"
+        placeholder="例如：晚餐吃米饭怎么控糖？"
+        confirm-type="send"
+        bindinput="onQuickQuestionInput"
+        bindconfirm="submitQuickQuestion"
+      />
+      <button class="send-btn" bindtap="submitQuickQuestion">发送</button>
+    </view>
+  </view>
+
+  <view class="section-title">Application Center</view>
+  <view class="app-grid">
+    <view
+      class="app-item"
+      wx:for="{{apps}}"
+      wx:key="title"
+      data-index="{{index}}"
+      data-url="{{item.url}}"
+      data-tab="{{item.tab}}"
+      bindtap="openApp"
+    >
+      <view class="app-icon">{{item.icon}}</view>
+      <view class="app-title">{{item.title}}</view>
+    </view>
+  </view>
+
+  <view class="section-title">Quick Log</view>
+  <view class="quick-log">
+    <view class="field-label">血糖值</view>
+    <view class="input-row">
+      <input
+        class="glucose-input"
+        value="{{glucoseValue}}"
+        type="digit"
+        placeholder="请输入"
+        bindinput="onGlucoseInput"
+      />
+      <view class="unit">mmol/L</view>
+    </view>
+
+    <view class="field-label">用餐时间</view>
+    <picker mode="selector" range="{{mealOptions}}" value="{{mealIndex}}" bindchange="onMealChange">
+      <view class="picker-field">{{mealOptions[mealIndex]}}</view>
+    </picker>
+
+    <button class="primary-btn" bindtap="confirmQuickLog">Confirm</button>
+  </view>
+</view>

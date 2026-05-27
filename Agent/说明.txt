@@ -1,0 +1,43 @@
+ 数据库设计 (The Bedrock)
+系统采用 SQLite 存储结构化业务数据，确保用户数据的持久化与可追溯性。
+用户信息表 (user_profile)：存储用户个人化健康目标（血糖上下限）。
+血糖日志表 (blood_sugar_logs)：标准化存储每一次血糖测量数值、阶段及时间。
+食物百科库 (food_gi_table)：[核心资产] 存储食物的 GI值、每100g碳水含量 及 类别，支持系统自动学习扩充。
+饮食记录表 (food_intake_logs)：[高精度] 存储食物名称、数值化克重、以及计算出的 GL (血糖负荷) 值。
+记忆库 (checkpoints.sqlite)：存储智能体的对话上下文，确保多轮对话不“失忆”。
+ 智能体工具箱 (Tool Library)
+这些工具赋予了智能体与现实世界交互的能力：
+工具名称	功能描述	技术实现
+identify_food_from_image	[视觉之眼] 识别图片中的食物名称与精确克重	豆包-Vision
+record_food_intake	[智能解析] 从文字中提取饮食分量并自动计算 GL 入库	正则提取+SQL
+query_food_gi	[情报站] 查询本地库营养数据，若无则引导联网	SQL 模糊查询
+search_food_gi_online	[云端大脑] 实时搜索互联网上的医学营养数据	Tavily API
+record_blood_sugar	[数据员] 标准化记录血糖数值	SQL 事务
+get_blood_sugar_history	[回忆录] 查询历史记录（支持取“上一次”或多条）	SQL 排序
+get_recent_food_intake	[时间聚类] 自动合并 15 分钟内的多次饮食为“一餐”	时间窗口算法
+generate_blood_sugar_chart	[可视化] 生成带数值标注、理想区间阴影的高精度趋势图	Matplotlib
+generate_health_summary_report	[精算师] 统计 TIR(达标率)、最大/均值、波动系数并给出周报	统计学算法
+query_medical_guidelines	[翻书查阅] 检索《糖尿病防治指南》权威医学知识	Chroma (RAG)
+ 核心工作流 (Agentic Workflows)
+这是本项目最区别于普通 AI 的地方——“拦截逻辑”。智能体会根据场景自动跳入预设的精密生产线。
+1. 识菜-学习-分析一体化流 (vision_processing_workflow)
+触发场景：用户发送图片路径。
+内部自动化逻辑：
+调用豆包视觉识别食物与重量。
+自动检索：本地库若无此菜品，静默触发联网搜索（Tavily）。
+知识内化：调用 LLM 提取结构化 GI/碳水数据并 INSERT 存入本地库。
+医学计算：根据公式 (GI * 碳水 * 重量) / 10000 算出每样食物的 GL。
+自动入库：将详细饮食数据存入 food_intake_logs。
+生成报告：返回给用户一份包含详细数值的专业报告。
+2. 知识库自进化流 (knowledge_learning_workflow)
+触发场景：用户文字询问未知食物。
+逻辑：联网搜索 -> 提取 JSON 数据 -> 自动更新本地 food_gi_table。
+价值：实现“一次查询，永久记住”，数据库随使用时间增长而愈发强大。
+3. 血糖录入自动对比流 (auto_record_workflow)
+触发场景：用户记录血糖。
+逻辑：自动入库 -> 实时查询个人健康目标 -> 自动判断“偏高/偏低”状态 -> 生成系统回执。
+ 安全审计系统 (Safety Audit)
+这是医疗类项目的生命线：
+节点名称：safety_audit_node
+逻辑：在 AI 发出回复前，强制进行关键词过滤。
+拦截规则：若检测到“血糖”且数值 “≥ 20”，但回复中没有“立即就医”等字样，系统将强行打回 Agent 节点要求重写。

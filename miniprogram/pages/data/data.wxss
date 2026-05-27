@@ -1,0 +1,167 @@
+.page {
+  min-height: 100vh;
+  padding: 32rpx 32rpx 48rpx;
+  background: #f5f7fb;
+  box-sizing: border-box;
+}
+
+.summary-card,
+.chart-card,
+.records-card {
+  padding: 32rpx;
+  border-radius: 28rpx;
+  background: #ffffff;
+  box-shadow: 0 10rpx 30rpx rgba(42, 97, 134, 0.08);
+}
+
+.chart-card,
+.records-card {
+  margin-top: 28rpx;
+}
+
+.summary-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.eyebrow {
+  margin-bottom: 8rpx;
+  font-size: 24rpx;
+  color: #7a8a99;
+}
+
+.section-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1d2b36;
+}
+
+.range-pill {
+  padding: 10rpx 18rpx;
+  border-radius: 999rpx;
+  background: #e8f7ee;
+  color: #2f9b61;
+  font-size: 22rpx;
+}
+
+.summary-grid {
+  display: flex;
+  margin-top: 32rpx;
+  gap: 20rpx;
+}
+
+.summary-item {
+  flex: 1;
+  padding: 28rpx;
+  border-radius: 24rpx;
+  background: #f4faff;
+}
+
+.summary-label {
+  font-size: 24rpx;
+  color: #7a8a99;
+}
+
+.summary-value {
+  margin-top: 14rpx;
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #2b8fd8;
+}
+
+.summary-unit {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #9aa8b4;
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1d2b36;
+}
+
+.chart-wrap {
+  width: 100%;
+  height: 520rpx;
+  margin-top: 24rpx;
+}
+
+.chart-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.chart-note {
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  color: #7a8a99;
+}
+
+.record-list {
+  margin-top: 20rpx;
+}
+
+.record-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #edf2f6;
+}
+
+.record-item:last-child {
+  border-bottom: 0;
+}
+
+.record-date {
+  font-size: 28rpx;
+  color: #1d2b36;
+}
+
+.record-status {
+  display: inline-block;
+  margin-top: 10rpx;
+  padding: 6rpx 14rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+}
+
+.status-normal {
+  background: #e8f7ee;
+  color: #2f9b61;
+}
+
+.status-high {
+  background: #fff3e5;
+  color: #d88320;
+}
+
+.status-low {
+  background: #eef4ff;
+  color: #386fd8;
+}
+
+.record-value {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #2b8fd8;
+}
+
+.record-value text {
+  font-size: 22rpx;
+  font-weight: 400;
+  color: #8a98a6;
+}
+
+.empty-state {
+  margin-top: 24rpx;
+  padding: 48rpx 24rpx;
+  border-radius: 24rpx;
+  background: #f5f7fb;
+  color: #8a98a6;
+  font-size: 26rpx;
+  text-align: center;
+}

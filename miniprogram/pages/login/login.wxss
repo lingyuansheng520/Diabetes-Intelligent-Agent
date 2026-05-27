@@ -1,0 +1,35 @@
+.page {
+  min-height: 100vh;
+  padding: 32rpx;
+  background: linear-gradient(180deg, #dff2ff, #f5f7fb);
+  box-sizing: border-box;
+}
+
+.login-card {
+  margin-top: 160rpx;
+  padding: 40rpx 32rpx;
+  border-radius: 32rpx;
+  background: #ffffff;
+  box-shadow: 0 10rpx 30rpx rgba(42, 97, 134, 0.08);
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #1d2b36;
+}
+
+.desc {
+  margin-top: 20rpx;
+  font-size: 28rpx;
+  line-height: 1.6;
+  color: #7a8a99;
+}
+
+.primary-btn {
+  margin-top: 48rpx;
+  border-radius: 999rpx;
+  background: #2b8fd8;
+  color: #ffffff;
+  font-size: 30rpx;
+}

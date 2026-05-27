@@ -1,0 +1,29 @@
+# === 密钥与敏感配置 ===
+.env
+*.env
+.env.*
+
+# === 数据库文件（可能含用户隐私数据） ===
+*.db
+*.sqlite
+*.sqlite3
+*-shm
+*-wal
+
+# === 用户上传内容 ===
+uploads/
+
+# === Python 缓存 ===
+__pycache__/
+*.pyc
+*.pyo
+
+# === 向量数据库 ===
+vector_db/
+
+# === IDE / 编辑器 ===
+.vscode/
+.idea/
+
+# === 日志 ===
+*.log

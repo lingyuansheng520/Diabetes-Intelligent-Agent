@@ -1,0 +1,43 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/data/data",
+    "pages/diet/diet",
+    "pages/chat/chat",
+    "pages/me/me",
+    "pages/login/login"
+  ],
+  "lazyCodeLoading": "requiredComponents",
+  "networkTimeout": {
+    "request": 120000,
+    "connectSocket": 120000,
+    "uploadFile": 120000,
+    "downloadFile": 120000
+  },
+  "window": {
+    "navigationBarTitleText": "糖尿病健康助手",
+    "navigationBarBackgroundColor": "#9fd7ff",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f7fb"
+  },
+  "tabBar": {
+    "color": "#7a8a99",
+    "selectedColor": "#2b8fd8",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/data/data",
+        "text": "数据"
+      },
+      {
+        "pagePath": "pages/me/me",
+        "text": "我的"
+      }
+    ]
+  }
+}

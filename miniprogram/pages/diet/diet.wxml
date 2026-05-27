@@ -1,0 +1,42 @@
+<view class="page">
+  <view class="upload-card" bindtap="chooseImage">
+    <image wx:if="{{imagePath}}" class="preview-image" src="{{imagePath}}" mode="aspectFill" />
+    <view wx:else class="upload-placeholder">
+      <view class="upload-icon">+</view>
+      <view class="upload-title">Upload Image</view>
+      <view class="upload-desc">拍照或从相册选择餐食图片</view>
+    </view>
+  </view>
+
+  <button class="primary-btn" loading="{{analyzing}}" bindtap="startAnalysis">
+    {{analyzing ? 'Analyzing...' : 'Start Analysis'}}
+  </button>
+
+  <view wx:if="{{result || resultText}}" class="result-card">
+    <view class="result-header">
+      <view>
+        <view class="section-title">Analysis Result</view>
+        <view class="food-name">{{result.foodName || '饮食识别结果'}}</view>
+      </view>
+      <view class="result-badge">AI</view>
+    </view>
+
+    <view class="breakdown-grid">
+      <view class="breakdown-item">
+        <view class="breakdown-label">Carb</view>
+        <view class="breakdown-value">{{result.carbs || '--'}}</view>
+      </view>
+      <view class="breakdown-item">
+        <view class="breakdown-label">Calories</view>
+        <view class="breakdown-value">{{result.calories || '--'}}</view>
+      </view>
+    </view>
+
+    <view class="analysis-text">{{resultText}}</view>
+  </view>
+
+  <view wx:else class="tips-card">
+    <view class="tips-title">饮食拍照建议</view>
+    <view class="tips-text">尽量拍清楚主食、肉类、蔬菜和饮品，餐盘完整入镜可以提升估算准确度。</view>
+  </view>
+</view>

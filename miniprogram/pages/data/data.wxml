@@ -1,0 +1,45 @@
+<view class="page">
+  <view class="summary-card">
+    <view class="summary-header">
+      <view>
+        <view class="eyebrow">7-Day Overview</view>
+        <view class="section-title">血糖趋势</view>
+      </view>
+      <view class="range-pill">3.9-10.0 mmol/L</view>
+    </view>
+    <view class="summary-grid">
+      <view class="summary-item">
+        <view class="summary-label">Average Glucose</view>
+        <view class="summary-value">{{summary.average}}</view>
+        <view class="summary-unit">mmol/L</view>
+      </view>
+      <view class="summary-item">
+        <view class="summary-label">Time in Range</view>
+        <view class="summary-value">{{summary.timeInRange}}</view>
+        <view class="summary-unit">目标范围内</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="chart-card">
+    <view class="card-title">Blood Sugar Curve</view>
+    <view class="chart-wrap">
+      <ec-canvas class="chart-canvas" id="glucoseChart" canvas-id="glucoseChart"></ec-canvas>
+    </view>
+    <view class="chart-note">浅绿色区域为 Safe Range（3.9-10.0 mmol/L）</view>
+  </view>
+
+  <view class="records-card">
+    <view class="card-title">Recent Records</view>
+    <view wx:if="{{recentRecords.length}}" class="record-list">
+      <view class="record-item" wx:for="{{recentRecords}}" wx:key="id">
+        <view>
+          <view class="record-date">{{item.date}}</view>
+          <view class="record-status status-{{item.statusClass}}">{{item.status}}</view>
+        </view>
+        <view class="record-value">{{item.value}} <text>mmol/L</text></view>
+      </view>
+    </view>
+    <view wx:else class="empty-state">{{emptyText}}</view>
+  </view>
+</view>
